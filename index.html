@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111522">
+    <meta name="description" content="Aventura pixel art: elige entre caballero y mago, y mejora armas elementales.">
+    <title>La espada creciente</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="game.js" defer></script>
+  </head>
+  <body>
+    <main class="game">
+      <header class="game-header">
+        <h1>LA ESPADA CRECIENTE</h1>
+        <span class="game-version">AVENTURA PIXEL · 2D</span>
+      </header>
+
+      <section class="game-frame" aria-label="Partida">
+        <canvas id="game-canvas" width="320" height="180" tabindex="0"
+          aria-label="Juego de plataformas: elige caballero o mago, muévete, salta y combate"></canvas>
+        <div class="game-hud" aria-label="Estado de la partida">
+          <div class="hud-health">
+            <div class="hud-label"><span>VIDA</span><span id="health-text">100 / 100</span></div>
+            <div class="health-track"><span id="health-bar"></span></div>
+          </div>
+          <span class="hud-stat" id="gold-value">ORO 0</span>
+          <span class="hud-stat" id="sword-value">ESPADA 8 PX</span>
+          <span class="hud-stat" id="guardian-value">GUARDIANES 0 / 3</span>
+          <span class="hud-stat hud-clock" id="clock-value">00:00</span>
+        </div>
+        <div class="battle-message" id="battle-message" aria-live="polite">Acércate y ataca con E.</div>
+        <aside class="shop-panel is-hidden" id="shop-panel" aria-label="Tienda de campaña">
+          <p class="shop-kicker">PAUSA ENTRE OLEADAS</p>
+          <h2>TIENDA</h2>
+          <p class="shop-gold" id="shop-gold">ORO: 0</p>
+          <p class="shop-note">Puedes moverte mientras mejoras.</p>
+          <button class="shop-button" id="shop-sword-button" type="button">
+            <span>MEJORAR ESPADA</span><strong>◈ <span id="shop-sword-cost">12</span></strong>
+          </button>
+          <button class="shop-button" id="shop-armor-button" type="button">
+            <span>MEJORAR ARMADURA</span><strong>◈ <span id="shop-armor-cost">15</span></strong>
+          </button>
+          <button class="shop-button potion-shop-button" id="shop-potion-button" type="button">
+            <span>POCIÓN +25 VIDA</span><strong>◈ <span id="shop-potion-cost">8</span></strong>
+          </button>
+          <button type="button" class="pixel-button continue-button" id="continue-button">SEGUIR AVENTURA ▶</button>
+        </aside>
+        <div class="screen-overlay" id="screen-overlay">
+          <div class="screen-card">
+            <p class="pixel-kicker" id="screen-kicker">UNA AVENTURA DE PIXELES</p>
+            <h2 id="screen-title">Elige tu<br>camino</h2>
+            <p id="screen-copy">Escoge tu personaje. Salta para esquivar golpes al suelo y ataques especiales de los guardianes.</p>
+            <div class="class-selection" aria-label="Elige tu personaje">
+              <button class="class-choice" id="knight-button" type="button">
+                <strong>CABALLERO</strong>
+                <span>Escudo, armadura y espada cuerpo a cuerpo.</span>
+              </button>
+              <button class="class-choice mage-choice" id="mage-button" type="button">
+                <strong>MAGO</strong>
+                <span>Sin escudo; magia a muy corta distancia. Enemigos con 50% más vida.</span>
+              </button>
+            </div>
+            <button class="pixel-button" id="screen-button" type="button" hidden>EMPEZAR A JUGAR <span>▶</span></button>
+            <p class="screen-controls">MOVER: A / D · SALTAR: ESPACIO · ATACAR: E · BLOQUEO FRONTAL: MANTENER Q</p>
+          </div>
+        </div>
+      </section>
+
+      <nav class="touch-controls" aria-label="Controles táctiles">
+        <div class="touch-movement">
+          <button type="button" data-hold="left" aria-label="Mover a la izquierda">◀</button>
+          <button type="button" data-hold="right" aria-label="Mover a la derecha">▶</button>
+          <button type="button" data-hold="jump" aria-label="Saltar">▲</button>
+        </div>
+        <div class="touch-actions">
+          <button type="button" data-action="attack" aria-label="Atacar con la espada">ATACAR · E</button>
+          <button type="button" data-hold="block" aria-label="Mantener para bloquear con barrera o escudo">BLOQ.</button>
+          <button type="button" data-action="sword" aria-label="Mejorar espada">ESPADA +</button>
+          <button type="button" data-action="armor" aria-label="Mejorar armadura">ARMADURA +</button>
+        </div>
+      </nav>
+
+      <p class="desktop-help">MOVER: A / D O ← / → <span>·</span> SALTAR: ESPACIO <span>·</span> ATACAR: E <span>·</span> BLOQUEO FRONTAL: MANTENER Q <span>·</span> MEJORAR: R / Q EN TIENDA <span>·</span> OLEADAS: P</p>
+      <p class="sr-only" id="game-status" aria-live="polite"></p>
+    </main>
+  </body>
+</html>
